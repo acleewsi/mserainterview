@@ -1,0 +1,164 @@
+@use 'variables' as *;
+
+#app {
+    max-width: 1680px;
+    width: 100%;
+    margin: auto;
+}
+img {
+    display: block;
+    width: 100%;
+}
+.header-hero {
+    position: relative;
+
+    .header-hero-image {
+        width: 100%;
+    }
+    .header-hero-title {
+        box-sizing: border-box;
+        position: absolute;
+        width: 100%;
+        left: 0;
+        bottom: 0;
+        display: flex;
+        justify-content: flex-start;
+        align-items: baseline;
+
+        h1 {
+            color: #fff;
+            font-family: $font-family;
+        }
+
+        p {
+            color: #fff;
+            font-weight: 300;
+            line-height: 150%;
+        }
+    }
+    .header-hero-title {
+        padding: 0 percentage(135px/1680px)
+            clamp(0.686rem, 1.428vw, 1.5rem);
+        gap: clamp(0.914rem, 1.904vw, 2rem);
+
+        h1 {
+            font-size: clamp(2.8rem, 5.83vw, 6.125rem);
+            letter-spacing: -0.0625rem;
+            font-weight: 300;
+            line-height: normal;
+        }
+
+        p {
+            font-size: clamp(0.625rem, 1.19vw, 1.25rem);
+        }
+    }
+}
+
+.header-nav-wrapper {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    padding-bottom: 1.875rem;
+
+    > .aboxDefault {
+        .header-nav {
+            box-sizing: border-box;
+            display: flex;
+            justify-content: space-between;
+            background-color: #f7f7f7;
+
+            .par_col[class*="wsi-colctrl-lt"] > * {
+                flex: unset;
+            }
+
+            > div.par_col {
+                display: flex;
+                flex-flow: column nowrap;
+                align-items: center;
+                justify-content: space-between;
+                flex: 0 1 auto;
+                width: auto;
+                position: relative;
+
+                .imgplaceholder {
+                    a {
+                        width: 100%;
+                        height: 100%;
+                    }
+                }
+
+                p {
+                    color: #434343;
+                    text-transform: uppercase;
+                }
+
+                &::after {
+                    display: block;
+                    content: "";
+                    position: absolute;
+                    bottom: 0;
+                    width: 100%;
+                    height: 0.25rem;
+                    background-color: transparent;
+                    border-radius: 0.125rem;
+                }
+            }
+        }
+    }
+    > .aboxDefault {
+        .header-nav {
+            padding: 0 percentage(135px/1680px);
+
+            > div.par_col {
+                padding: 0;
+
+                &:hover,
+                &.is-active {
+                    cursor: pointer;
+                    &::after {
+                        background-color: #767676;
+                    }
+                }
+
+                .imgplaceholder {
+                    a {
+                        display: flex;
+                        justify-content: center;
+
+                        img {
+                            padding-top: clamp(
+                                1.429rem,
+                                2.976vw,
+                                3.125rem
+                            );
+                            width: auto;
+                        }
+                    }
+                }
+
+                p {
+                    font-size: clamp(0.5rem, 0.833vw, 0.875rem);
+                    font-weight: 400;
+                    line-height: 157.143%;
+                    letter-spacing: 0.14em;
+
+                    a {
+                        display: block;
+                        padding-top: clamp(
+                            0.686rem,
+                            1.428vw,
+                            1.5rem
+                        );
+                        padding-bottom: clamp(
+                            0.857rem,
+                            1.785vw,
+                            1.875rem
+                        );
+                        color: $navLinkColor;
+                        text-decoration: none;
+                    }
+                }
+            }
+        }
+    }
+}
